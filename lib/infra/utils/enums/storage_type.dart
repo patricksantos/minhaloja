@@ -4,8 +4,8 @@ enum StorageType {
 
   @override
   String toString() => this == StorageType.product
-      ? 'images/product'
+      ? 'product'
       : this == StorageType.store
-          ? 'images/store'
+          ? 'store'
           : 'images';
 }

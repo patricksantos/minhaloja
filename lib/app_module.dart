@@ -23,7 +23,8 @@ class AppModule extends Module {
 
   @override
   final List<ModularRoute> routes = [
-    ModuleRoute('/', module: HomeModule()),
+    ModuleRoute('/', module: DashboardModule()),
+    // ModuleRoute('/', module: HomeModule()),
     ModuleRoute('/produto', module: ProductDetailsModule()),
     ModuleRoute('/pedidos', module: OrderModule()),
     ModuleRoute('/carrinho', module: CartProductsModule()),

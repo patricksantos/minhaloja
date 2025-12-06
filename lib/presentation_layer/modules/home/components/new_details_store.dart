@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:carousel_slider/carousel_slider.dart';
+import 'package:carousel_slider/carousel_slider.dart' as carousel;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:minhaloja/domain_layer/domain_layer.dart';
@@ -80,9 +80,9 @@ class _NewDetailStoreState extends State<NewDetailStore> {
 
                   Stack(
                     children: [
-                      CarouselSlider(
+                      carousel.CarouselSlider(
                         carouselController: _carouselController,
-                        options: CarouselOptions(
+                        options: carousel.CarouselOptions(
                           aspectRatio: 2.0,
                           enableInfiniteScroll: true,
                           scrollDirection: Axis.horizontal,
@@ -129,8 +129,8 @@ class _NewDetailStoreState extends State<NewDetailStore> {
                           children: widget.backgroundImage.asMap().entries.map(
                             (entry) {
                               return GestureDetector(
-                                onTap: () => _carouselController
-                                    .animateToPage(entry.key),
+                                // onTap: () => _carouselController
+                                //     .animateToPage(entry.key),
                                 child: Container(
                                   width: 8.0,
                                   height: 8.0,

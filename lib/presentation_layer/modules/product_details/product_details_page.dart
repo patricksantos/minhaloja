@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:carousel_slider/carousel_slider.dart';
+import 'package:carousel_slider/carousel_slider.dart' as carousel;
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -179,9 +179,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       height: 500,
                       child: Stack(
                         children: [
-                          CarouselSlider(
+                          carousel.CarouselSlider(
                             carouselController: _carouselController,
-                            options: CarouselOptions(
+                            options: carousel.CarouselOptions(
                               aspectRatio: 2.0,
                               enableInfiniteScroll: false,
                               scrollDirection: Axis.horizontal,
@@ -244,8 +244,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                     .entries
                                     .map((entry) {
                                   return GestureDetector(
-                                    onTap: () => _carouselController
-                                        .animateToPage(entry.key),
+                                    // onTap: () async => await _carouselController
+                                    //     .animateTo(entry.key),
                                     child: Container(
                                       width: 10.0,
                                       height: 10.0,

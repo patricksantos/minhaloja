@@ -37,8 +37,7 @@ abstract class AuthModule {
 
         // Cubit
         Bind.lazySingleton(
-          (i) =>
-              AuthCubit(i(), i(), i(), i(), i(), i(), i(), i(), i(), i()),
+          (i) => AuthCubit(i(), i(), i(), i(), i(), i(), i(), i(), i(), i()),
         ),
       ];
 }

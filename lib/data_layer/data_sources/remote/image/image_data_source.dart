@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter/foundation.dart';
 import 'package:minhaloja/infra/infra.dart';
 
 class ImageDataSource {
@@ -12,30 +13,29 @@ class ImageDataSource {
 
   Future<Result<UploadTask>> uploadImage({
     required StorageType storageType,
-    required String path,
+    required File file,
   }) async {
-    File file = File(path);
     try {
-      print(storageType.toString());
+      debugPrint(storageType.toString());
       String ref =
           '${storageType.toString()}/img-${DateTime.now().toString()}.jpeg';
 
-      final storageRef = _firebase.ref();
-      final response = storageRef.child(ref).putFile(
-          file,
-          SettableMetadata(
-            cacheControl: "public, max-age=300",
-            contentType: "image/jpeg",
-            customMetadata: {
-              "user": "123",
-            },
-          ));
+      final storageRef = _firebase.ref().child(ref);
+      final response = storageRef.putFile(
+        file,
+        SettableMetadata(
+          cacheControl: "public, max-age=300",
+          contentType: "image/png",
+          customMetadata: {"user": "123"},
+        ),
+      );
+      await response.whenComplete(() => debugPrint('File uploaded'));
+      await response.catchError(() => debugPrint('Error uploaded'));
 
-      print(response);
-
+      debugPrint(response.toString());
       return Result.success(response);
     } on FirebaseException catch (e) {
-      print(e.message);
+      debugPrint(e.message);
       return Result.error(FailureError(e));
     }
   }

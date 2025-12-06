@@ -18,6 +18,7 @@ enum AuthAction {
   updateAddressSuccessfully,
   createAddressSuccessfully,
   userAddressSuccessfully,
+  imageSuccessfully,
 }
 
 class AuthState extends Equatable {
